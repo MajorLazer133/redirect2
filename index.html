@@ -1,22 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
   <meta charset="UTF-8">
-  <title>Redirecting...</title>
-  <script>
-    (function () {
-      const urlParams = new URLSearchParams(window.location.search);
-      const target = urlParams.get("redirect_to");
-      if (target) {
-        // Перебрасываем из WebApp наружу
-        window.top.location.href = target;
-      } else {
-        document.body.innerText = "No redirect target";
-      }
-    })();
-  </script>
+  <title>Редирект</title>
 </head>
 <body>
-  Перенаправление...
+  <script>
+    // Получаем параметр redirect_to из URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const redirectTo = urlParams.get('redirect_to');
+    
+    if (redirectTo) {
+      // Сразу редиректим на happ:// протокол
+      window.location.href = redirectTo;
+    } else {
+      document.body.innerHTML = '<h1>Ошибка: не указан параметр redirect_to</h1>';
+    }
+  </script>
 </body>
 </html>
