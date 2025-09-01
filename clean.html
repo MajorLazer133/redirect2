@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <script>
+    (function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const redirectTo = urlParams.get("redirect_to");
+      
+      if (redirectTo) {
+        // Если есть параметр redirect_to, используем его
+        console.log("Redirecting to:", redirectTo);
+        window.top.location.href = redirectTo;
+      } else {
+        // Если нет параметра, пытаемся извлечь из URL
+        const path = window.location.pathname;
+        if (path && path !== "/" && path !== "/clean.html") {
+          // Извлекаем ID подписки из пути
+          const subscriptionId = path.replace("/", "");
+          const subscriptionUrl = window.location.origin + "/" + subscriptionId;
+          const deeplink = "happ://add/" + btoa(subscriptionUrl);
+          console.log("Generated deeplink:", deeplink);
+          window.top.location.href = deeplink;
+        } else {
+          document.body.innerHTML = "<h2>No redirect target found</h2><p>Please provide redirect_to parameter or subscription ID in URL path.</p>";
+        }
+      }
+    })();
+  </script>
+</head>
+<body>
+  <h2>Перенаправление...</h2>
+  <p>Если перенаправление не произошло автоматически, <a href="#" onclick="window.history.back()">нажмите здесь</a>.</p>
+</body>
+</html>
